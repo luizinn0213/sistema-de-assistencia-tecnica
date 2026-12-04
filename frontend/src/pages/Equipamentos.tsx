@@ -9,6 +9,8 @@ import {
     listarEquipamentos
 } from '../services/equipamentosApi'
 import type { Equipamento } from '../types/Equipamento'
+import { CampoSugestao } from '../components/CampoSugestao'
+import { sugerirMarcas, sugerirModelos, sugerirTipos } from '../data/catalogoEquipamentos'
 
 export function Equipamentos() {
     const sessao = obterSessao()
@@ -265,44 +267,32 @@ export function Equipamentos() {
                             : 'Novo equipamento'}
                     </h2>
 
-                    <label>
-                        Tipo
+                    <CampoSugestao
+                        rotulo="Tipo"
+                        obrigatorio
+                        placeholder="Ex.: Notebook"
+                        valor={tipo}
+                        aoMudar={setTipo}
+                        opcoes={sugerirTipos()}
+                    />
 
-                        <input
-                            required
-                            placeholder="Ex.: Notebook"
-                            value={tipo}
-                            onChange={(evento) =>
-                                setTipo(evento.target.value)
-                            }
-                        />
-                    </label>
+                    <CampoSugestao
+                        rotulo="Marca"
+                        obrigatorio
+                        placeholder="Ex.: Dell"
+                        valor={marca}
+                        aoMudar={setMarca}
+                        opcoes={sugerirMarcas(tipo)}
+                    />
 
-                    <label>
-                        Marca
-
-                        <input
-                            required
-                            placeholder="Ex.: Dell"
-                            value={marca}
-                            onChange={(evento) =>
-                                setMarca(evento.target.value)
-                            }
-                        />
-                    </label>
-
-                    <label>
-                        Modelo
-
-                        <input
-                            required
-                            placeholder="Ex.: Inspiron 15"
-                            value={modelo}
-                            onChange={(evento) =>
-                                setModelo(evento.target.value)
-                            }
-                        />
-                    </label>
+                    <CampoSugestao
+                        rotulo="Modelo"
+                        obrigatorio
+                        placeholder="Ex.: Inspiron 15"
+                        valor={modelo}
+                        aoMudar={setModelo}
+                        opcoes={sugerirModelos(tipo, marca)}
+                    />
 
                     <label>
                         Número de série

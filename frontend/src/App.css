@@ -5595,3 +5595,52 @@ button:disabled {
 article + .acoes-equipamento {
     margin-top: 12px;
 }
+
+/* Campo com sugestões (autocompletar) */
+.campo-sugestao {
+    position: relative;
+}
+
+.lista-sugestoes {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 20;
+    max-height: 280px;
+    margin: 4px 0 0;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid #b7c7d9;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: 0 12px 28px rgba(16, 42, 67, 0.18);
+}
+
+.lista-sugestoes li {
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--ink);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.lista-sugestoes li:hover,
+.lista-sugestoes li.ativa {
+    color: var(--brand-900);
+    background: #e0f2f7;
+}
+
+/* Mensagens de apoio abaixo de um campo (ex.: consulta de CEP) */
+.dica-campo {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.dica-campo.aviso {
+    color: #b45309;
+}

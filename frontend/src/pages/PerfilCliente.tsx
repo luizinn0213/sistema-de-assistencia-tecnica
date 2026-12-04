@@ -1,3 +1,5 @@
+import { CampoCep } from '../components/CampoCep'
+import { CampoEstado } from '../components/CampoEstado'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Toast } from '../components/Toast'
@@ -312,19 +314,16 @@ export function PerfilCliente({ aoTrocarSenha }: { aoTrocarSenha: () => void }) 
                     </div>
 
                     <div className="grade-formulario">
-                        <label>
-                            CEP
-
-                            <input
-                                required
-                                value={cep}
-                                onChange={(evento) =>
-                                    setCep(
-                                        evento.target.value
-                                    )
-                                }
-                            />
-                        </label>
+                        <CampoCep
+                            valor={cep}
+                            aoMudar={setCep}
+                            aoEncontrar={endereco => {
+                                setLogradouro(endereco.logradouro)
+                                setBairro(endereco.bairro)
+                                setCidade(endereco.cidade)
+                                setEstado(endereco.estado)
+                            }}
+                        />
 
                         <label className="campo-largo">
                             Logradouro
@@ -382,21 +381,7 @@ export function PerfilCliente({ aoTrocarSenha }: { aoTrocarSenha: () => void }) 
                             />
                         </label>
 
-                        <label>
-                            Estado
-
-                            <input
-                                required
-                                maxLength={2}
-                                value={estado}
-                                onChange={(evento) =>
-                                    setEstado(
-                                        evento.target.value
-                                            .toUpperCase()
-                                    )
-                                }
-                            />
-                        </label>
+                        <CampoEstado valor={estado} aoMudar={setEstado} />
                     </div>
                 </section>
 

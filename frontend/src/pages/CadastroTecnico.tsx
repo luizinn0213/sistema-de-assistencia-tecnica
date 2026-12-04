@@ -1,3 +1,4 @@
+import { CampoEstado } from '../components/CampoEstado'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { cadastrarTecnico } from '../services/tecnicosApi'
@@ -141,24 +142,10 @@ export function CadastroTecnico({ aoEntrar }: { aoEntrar: () => void }) {
             />
           </label>
 
-          <label>
-            Estado
-            <input
-              type="text"
-              required
-              minLength={2}
-              maxLength={2}
-              placeholder="RJ"
-              value={dados.estadoAtendimento}
-              onChange={(evento) =>
-                setDados({
-                  ...dados,
-                  estadoAtendimento:
-                    evento.target.value.toUpperCase()
-                })
-              }
-            />
-          </label>
+          <CampoEstado
+              valor={dados.estadoAtendimento}
+              aoMudar={estado => setDados({ ...dados, estadoAtendimento: estado })}
+          />
         </div>
 
         {mensagem && (
