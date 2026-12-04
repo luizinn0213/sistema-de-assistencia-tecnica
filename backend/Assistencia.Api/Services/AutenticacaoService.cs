@@ -187,8 +187,12 @@ public class AutenticacaoService : IAutenticacaoService
         {
             return BCrypt.Net.BCrypt.Verify(senha, hash);
         }
-        catch
+        catch (Exception erro) when (
+            erro is BCrypt.Net.SaltParseException or ArgumentException)
         {
+            // Somente hash armazenado malformado equivale a credencial
+            // inválida (sem revelar o motivo ao usuário). Qualquer outra
+            // falha propaga até o tratador global em vez de ser ocultada.
             return false;
         }
     }

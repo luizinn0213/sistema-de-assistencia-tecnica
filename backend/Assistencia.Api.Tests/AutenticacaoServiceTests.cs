@@ -45,6 +45,28 @@ public class AutenticacaoServiceTests
         Assert.Equal("E-mail ou senha inválidos.", erro.Message);
     }
 
+    [Theory]
+    [InlineData("nao-e-um-hash")]
+    [InlineData("")]
+    [InlineData("$2a$10$curto")]
+    public async Task HashArmazenadoMalformadoDeveSerTratadoComoCredencialInvalida(
+        string hashMalformado)
+    {
+        var repository = new AutenticacaoRepositoryFake();
+        repository.Usuario.SenhaHash = hashMalformado;
+        var service = CriarService(repository);
+
+        var erro = await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.LoginAsync(new LoginDto
+            {
+                Email = "cliente@teste.com",
+                Senha = "Senha@123"
+            }));
+
+        Assert.Equal("E-mail ou senha inválidos.", erro.Message);
+        Assert.Empty(repository.Tokens);
+    }
+
     [Fact]
     public async Task DeveRevogarTokensNoLogout()
     {
