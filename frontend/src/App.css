@@ -5488,3 +5488,110 @@ button:disabled {
 .seletor-acoes {
     margin-bottom: 12px;
 }
+
+
+/* ===== Revisão de estilo (AV2): cabeçalho, seletor de solicitação e histórico ===== */
+
+/* Todos os itens do menu ficam dentro da <nav> e quebram de linha em vez de serem cortados */
+.barra-superior {
+    height: auto;
+    min-height: 72px;
+    padding-block: 10px;
+}
+
+.menu-principal {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    row-gap: 4px;
+}
+
+.menu-principal button {
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.menu-principal button:focus-visible,
+.botao-perfil:focus-visible {
+    outline: 2px solid var(--brand-100);
+    outline-offset: 2px;
+}
+
+/* Seletor de solicitação: mesmo visual dos demais campos do sistema */
+.seletor-atendimento {
+    gap: 6px;
+    color: var(--brand-900);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.seletor-atendimento select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 12px 44px 12px 14px;
+    border: 1px solid #b7c7d9;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23155e75' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    box-shadow: 0 1px 2px rgba(16, 42, 67, 0.06);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.seletor-atendimento select:hover {
+    border-color: var(--brand-600);
+}
+
+.seletor-atendimento select:focus-visible {
+    border-color: var(--brand-600);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.25);
+}
+
+/* Linha do tempo (histórico): espaçamento entre registros */
+.linha-do-tempo article {
+    display: grid;
+    gap: 4px;
+    padding-bottom: 18px;
+}
+
+.linha-do-tempo article p {
+    margin: 0;
+}
+
+.linha-do-tempo article small {
+    color: var(--muted);
+}
+
+/* Menu mais compacto (2 linhas em vez de 3) */
+.menu-principal {
+    gap: 2px;
+}
+
+.menu-principal button {
+    padding: 8px 9px;
+    font-size: 12.5px;
+}
+
+/* Formulários de ação da execução/avaliação: espaço entre campo e botão */
+.acoes-execucao,
+.formulario-avaliacao {
+    display: grid;
+    gap: 14px;
+}
+
+.acoes-execucao button,
+.formulario-avaliacao button {
+    justify-self: start;
+}
+
+/* Ações logo abaixo de um cartão: afastadas dele */
+article + .acoes-equipamento {
+    margin-top: 12px;
+}

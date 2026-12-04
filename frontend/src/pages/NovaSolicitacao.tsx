@@ -1,3 +1,4 @@
+import { rotulo } from '../utils/rotulos'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Toast } from '../components/Toast'
@@ -320,7 +321,7 @@ export function NovaSolicitacao() {
                                 <dt>Status</dt>
                                 <dd>
                                     <span className="status-solicitacao">
-                                        {solicitacaoCriada.status}
+                                        {rotulo(solicitacaoCriada.status)}
                                     </span>
                                 </dd>
 

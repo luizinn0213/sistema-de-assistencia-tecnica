@@ -1,3 +1,4 @@
+import { rotulo } from '../utils/rotulos'
 import {
     useEffect,
     useState,
@@ -244,7 +245,7 @@ function DiagnosticoAtendimento({ atendimento, aoOrcar }: { atendimento: Atendim
 
                                 <p>
                                     <strong>Status:</strong>{' '}
-                                    {diagnostico.status}
+                                    {rotulo(diagnostico.status)}
                                 </p>
                             </div>
                         )}

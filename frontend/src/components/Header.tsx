@@ -211,25 +211,6 @@ export function Header({
                 >
                     Diagnósticos
                 </button>
-            </nav>
-
-            <button
-                className={
-                    paginaAtual === 'login' ||
-                    paginaAtual === 'perfil-cliente'
-                        ? 'botao-perfil ativo'
-                        : 'botao-perfil'
-                }
-                type="button"
-                title={
-                    sessao
-                        ? 'Meu perfil'
-                        : 'Entrar no sistema'
-                }
-                onClick={abrirPerfil}
-            >
-                {iniciais}
-            </button>
 
             <button
                 className={
@@ -280,6 +261,25 @@ export function Header({
                     Sair da conta
                 </button>
             )}
+            </nav>
+
+            <button
+                className={
+                    paginaAtual === 'login' ||
+                    paginaAtual === 'perfil-cliente'
+                        ? 'botao-perfil ativo'
+                        : 'botao-perfil'
+                }
+                type="button"
+                title={
+                    sessao
+                        ? 'Meu perfil'
+                        : 'Entrar no sistema'
+                }
+                onClick={abrirPerfil}
+            >
+                {iniciais}
+            </button>
         </header>
     )
 }

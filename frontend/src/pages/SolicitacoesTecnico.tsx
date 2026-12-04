@@ -1,3 +1,4 @@
+import { rotulo } from '../utils/rotulos'
 import { useEffect, useState } from 'react'
 import { Toast } from '../components/Toast'
 import {
@@ -350,7 +351,7 @@ function SolicitacoesRecebidas({ usuarioTecnicoId, aoDiagnosticar }: {
                                     />
 
                                     <div>
-                                        <strong>{item.status}</strong>
+                                        <strong>{rotulo(item.status)}</strong>
                                         <p>{item.observacao}</p>
                                         <small>
                                             {new Date(

@@ -1,3 +1,4 @@
+import { rotulo } from '../utils/rotulos'
 import {
     useEffect,
     useState,
@@ -434,7 +435,7 @@ function OrcamentoAtendimento({ atendimento, tecnico, aoAcompanhar }: {
 
                             <dl>
                                 <dt>Status</dt>
-                                <dd>{orcamento.status}</dd>
+                                <dd>{rotulo(orcamento.status)}</dd>
 
                                 <dt>Solicitação</dt>
                                 <dd>
@@ -580,7 +581,7 @@ function OrcamentoAtendimento({ atendimento, tecnico, aoAcompanhar }: {
                                                 </h3>
 
                                                 <p>
-                                                    {item.tipo} ·{' '}
+                                                    {rotulo(item.tipo)} ·{' '}
                                                     {
                                                         item.quantidade
                                                     }{' '}
@@ -717,7 +718,7 @@ function OrcamentoAtendimento({ atendimento, tecnico, aoAcompanhar }: {
                                     (item) => (
                                         <article key={item.id}>
                                             <strong>
-                                                {item.status}
+                                                {rotulo(item.status)}
                                             </strong>
 
                                             <p>

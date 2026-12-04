@@ -1,3 +1,4 @@
+import { rotulo } from '../utils/rotulos'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { SeletorAtendimento } from '../components/SeletorAtendimento'
@@ -18,16 +19,6 @@ import type {
 
 function dataHora(valor?: string) {
     return valor ? new Date(valor).toLocaleString('pt-BR') : '—'
-}
-
-function rotuloStatus(status: string): string {
-    const rotulos: Record<string, string> = {
-        AguardandoInicio: 'Aguardando início',
-        EmAndamento: 'Em andamento',
-        Concluida: 'Concluída'
-    }
-
-    return rotulos[status] ?? status
 }
 
 export function ExecucaoAvaliacao({ idInicial }: { idInicial?: number }) {
@@ -165,7 +156,7 @@ function ExecucaoAtendimento({ atendimento, tecnico }: { atendimento: Atendiment
                     <div className="resumo-execucao">
                         <span className="subtitulo-formulario">Resumo</span>
                         <h2>{atendimento.numero}</h2>
-                        <p><strong>Status:</strong> {rotuloStatus(execucao.status)}</p>
+                        <p><strong>Status:</strong> {rotulo(execucao.status)}</p>
                         <p><strong>Técnico:</strong> {execucao.tecnico ?? 'Não informado'}</p>
                         <p><strong>Início:</strong> {dataHora(execucao.dataInicio)}</p>
                         <p><strong>Conclusão:</strong> {dataHora(execucao.dataConclusao)}</p>
@@ -195,7 +186,7 @@ function ExecucaoAtendimento({ atendimento, tecnico }: { atendimento: Atendiment
                         <h2>Histórico</h2>
                         {execucao.historico.map((item) => (
                             <article key={`${item.id}-${item.dataRegistro}`}>
-                                <strong>{rotuloStatus(item.status)}</strong>
+                                <strong>{rotulo(item.status)}</strong>
                                 <p>{item.observacao}</p>
                                 <small>{dataHora(item.dataRegistro)}</small>
                             </article>

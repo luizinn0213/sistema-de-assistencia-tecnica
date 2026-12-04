@@ -1,3 +1,4 @@
+import { rotulo } from '../utils/rotulos'
 import { useEffect, useState } from 'react'
 import { Toast } from '../components/Toast'
 import { obterSessao } from '../services/authApi'
@@ -205,7 +206,7 @@ export function MinhasSolicitacoes({
                             </div>
 
                             <span className="status-solicitacao">
-                                {solicitacao.status}
+                                {rotulo(solicitacao.status)}
                             </span>
 
                             {['Aberta', 'AguardandoTecnico'].includes(solicitacao.status) && (
@@ -247,7 +248,7 @@ export function MinhasSolicitacoes({
                                     <ol>
                                         {historico.map(item => (
                                             <li key={item.id}>
-                                                {item.statusAnterior} → {item.novoStatus} ·{' '}
+                                                {rotulo(item.statusAnterior)} → {rotulo(item.novoStatus)} ·{' '}
                                                 <time dateTime={item.dataAlteracao}>
                                                     {new Date(item.dataAlteracao).toLocaleString('pt-BR')}
                                                 </time>
