@@ -140,6 +140,18 @@ O terminal do frontend também deve permanecer aberto.
 
 Em ambientes nos quais o PowerShell não bloqueia o arquivo `npm.ps1`, os comandos podem ser executados utilizando apenas `npm`.
 
+## Menu por perfil
+
+O sistema abre na tela de login e só habilita as abas do perfil que entrou. A regra está em `frontend/src/navegacao.ts`.
+
+| Perfil | Abas habilitadas |
+|---|---|
+| Sem login | Entrar, Criar conta de cliente, Cadastrar técnico |
+| Cliente | Buscar técnicos, Meus equipamentos, Nova solicitação, Minhas solicitações, Escolher técnico, Orçamentos, Execução e avaliação, Trocar senha, Sair da conta (o perfil abre pelo avatar) |
+| Técnico | Solicitações, Diagnósticos, Orçamentos, Execução e avaliação, Especialidades, Perfil técnico, Trocar senha, Sair da conta |
+
+Esta restrição vale para a interface. Na API, apenas `AtendimentosController` e parte do `AuthController` exigem `[Authorize]`; os demais endpoints ainda não verificam o perfil.
+
 ## Fluxo de atendimento
 
 1. Em **Cadastrar técnico**, crie uma conta profissional com e-mail e senha.

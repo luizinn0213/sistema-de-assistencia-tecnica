@@ -4,7 +4,9 @@ import './execucao-avaliacao.css'
 import './matching-ranking.css'
 
 import { Header } from './components/Header'
-import type { Pagina } from './components/Header'
+import { paginaInicial, podeAcessar } from './navegacao'
+import type { Pagina } from './navegacao'
+import type { SessaoUsuario } from './types/Sessao'
 import { CadastroCliente } from './pages/CadastroCliente'
 import { CadastroTecnico } from './pages/CadastroTecnico'
 import { Equipamentos } from './pages/Equipamentos'
@@ -24,15 +26,27 @@ import { TrocarSenha } from './pages/TrocarSenha'
 import { obterSessao } from './services/authApi'
 
 function App() {
-    const [pagina, setPagina] =
-        useState<Pagina>('tecnicos')
     const [sessao, setSessao] = useState(obterSessao)
+    const [paginaEscolhida, setPagina] =
+        useState<Pagina>(() => paginaInicial(obterSessao()))
     const [atendimentoInicial, setAtendimentoInicial] = useState<number>()
 
+    // Uma página fora do perfil da sessão nunca é exibida: cai na página inicial do perfil.
+    const pagina = podeAcessar(sessao, paginaEscolhida)
+        ? paginaEscolhida
+        : paginaInicial(sessao)
+
     function navegar(destino: Pagina, atendimentoId?: number) {
+        const atual = obterSessao()
         setAtendimentoInicial(atendimentoId)
-        setSessao(obterSessao())
-        setPagina(destino)
+        setSessao(atual)
+        setPagina(podeAcessar(atual, destino) ? destino : paginaInicial(atual))
+    }
+
+    function aoEntrar(nova: SessaoUsuario) {
+        setSessao(nova)
+        setAtendimentoInicial(undefined)
+        setPagina(paginaInicial(nova))
     }
 
     return (
@@ -76,7 +90,7 @@ function App() {
             )}
 
             {pagina === 'cadastro-tecnico' && (
-                <CadastroTecnico aoEntrar={() => setPagina('login')} />
+                <CadastroTecnico aoEntrar={() => navegar('login')} />
             )}
 
             {pagina === 'especialidades' && (
@@ -96,7 +110,7 @@ function App() {
             )}
 
             {pagina === 'login' && (
-                <Login aoEntrar={setSessao} />
+                <Login aoEntrar={aoEntrar} />
             )}
 
             {pagina === 'trocar-senha' && (
