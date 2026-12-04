@@ -17,6 +17,9 @@ builder.Services.AddControllers(opcoes =>
     opcoes.Filters.Add<ApiExceptionFilter>();
 });
 
+// Falhas inesperadas: registro interno + resposta genérica (D03).
+builder.Services.AddExceptionHandler<TratadorGlobalDeExcecoes>();
+
 // Registra a documentação OpenAPI.
 builder.Services.AddOpenApi();
 
@@ -96,6 +99,9 @@ builder.Services.AdicionarAutenticacaoJwt(builder.Configuration);
 
 var app = builder.Build();
 
+// Deve ser o primeiro middleware: captura o que os filtros não traduziram.
+app.UseExceptionHandler(_ => { });
+
 // Disponibiliza a documentação durante o desenvolvimento.
 if (app.Environment.IsDevelopment())
 {
@@ -111,3 +117,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Permite que os testes de integração iniciem a aplicação completa.
+public partial class Program { }
