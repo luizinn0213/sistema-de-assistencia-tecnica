@@ -17,6 +17,15 @@ Aplicação web criada para conectar clientes que precisam de assistência técn
 - Aceite ou recusa pelo técnico.
 - Histórico das mudanças de estado da seleção.
 
+## Funcionalidades da AV2
+
+- Ciclo de vida da solicitação com estados controlados, histórico de alterações e cancelamento.
+- Ranking de técnicos por critérios de pontuação intercambiáveis (especialidade, experiência e localização, esta última ignorando caixa, espaços e acentos).
+- Diagnóstico técnico, orçamento com itens, envio e aprovação ou rejeição pelo cliente.
+- Execução do serviço e avaliação pelo cliente.
+- Autenticação com JWT e refresh token.
+- Tratamento central de falhas: regras de negócio, entrada inválida e falhas inesperadas têm respostas distintas e estáveis (`erro`, `codigo`, `traceId`), sem vazamento de detalhes internos.
+
 ## Tecnologias
 
 ### Backend
@@ -148,12 +157,10 @@ Em ambientes nos quais o PowerShell não bloqueia o arquivo `npm.ps1`, os comand
 1. Um técnico inativo não pode ficar disponível.
 2. Uma solicitação somente pode utilizar um equipamento pertencente ao cliente.
 3. Uma seleção já aceita ou recusada não pode receber uma segunda resposta.
+4. A solicitação só avança para o estado seguinte e só pode ser cancelada antes de `EmExecucao`.
+5. Somente uma execução concluída pode ser avaliada, com nota de 1 a 5 e no máximo uma avaliação por execução.
 
-Os detalhes e cenários dessas regras estão disponíveis em:
-
-```text
-docs/matriz-regras.md
-```
+Os detalhes e cenários das regras 1 a 3 estão em `docs/matriz-regras.md`. A rastreabilidade das cinco regras (implementação, testes e estado verificado) está em `docs/av2/matriz-rastreabilidade.md`.
 
 ## Dados mínimos para demonstração
 
@@ -170,6 +177,16 @@ Os dados podem ser cadastrados por meio da própria aplicação.
 
 ## Validações do projeto
 
+Os comandos abaixo são os mesmos em Windows, Linux e macOS (em Linux e macOS, use `npm` no lugar de `npm.cmd` e `/` no lugar de `\`). Para validar a partir de um clone limpo:
+
+```bash
+git clone https://github.com/luizinn0213/sistema-de-assistencia-tecnica.git
+cd sistema-de-assistencia-tecnica
+dotnet test backend/Assistencia.Api.Tests/Assistencia.Api.Tests.csproj
+```
+
+Resultado na última verificação: **182 testes aprovados, 0 falhas**. Os testes não exigem banco preparado: usam SQLite em memória.
+
 Antes da entrega, foram utilizados os seguintes comandos:
 
 ```powershell
@@ -182,13 +199,14 @@ npm.cmd --prefix .\frontend run lint
 npm.cmd --prefix .\frontend run build
 ```
 
-## Limitações conhecidas da AV1
+## Limitações conhecidas
 
-- Alguns campos de identificação ainda são preenchidos manualmente para demonstração.
-- A autenticação ainda não utiliza token JWT.
-- O sistema foi preparado para execução local.
-- A execução completa do serviço e a avaliação do atendimento ficarão para uma etapa posterior.
-- Alguns fluxos utilizam seletores provisórios até a integração completa entre usuário e perfil técnico.
+- O sistema foi preparado para execução local, com banco SQLite.
+- O frontend é verificado por `lint` e `build`; não há testes automatizados de comportamento das telas.
+- Os controllers da AV1 traduzem algumas falhas localmente (400 com texto simples), enquanto os demais usam o tratamento central (409 com código estável). A unificação não foi feita para não alterar o contrato usado pelo frontend.
+- Espaços internos repetidos em nomes de cidade não são colapsados na comparação de localização.
+- Pagamento e comissão não fazem parte do sistema entregue.
+- A lista completa de lacunas verificadas está em `docs/av2/auditoria-final.md`.
 
 ## Estrutura principal
 
@@ -206,6 +224,19 @@ docs/
   matriz-regras.md
   verificacao-av1.md
   participacao.md
+  av2/
+    evidencias.json
+    ciclo-solicitacao.md
+    tratamento-excecoes.md
+    analise-modelo.md
+    revisao-alteracao.md
+    registro-depuracao.md
+    especificacao-dscode.md
+    matriz-rastreabilidade.md
+    auditoria-final.md
+    autenticacao-jwt/
+    diagnostico-orcamento/
+    execucao-avaliacao/
 ```
 
 ## Documentação
@@ -215,6 +246,18 @@ docs/
 - Matriz das regras: `docs/matriz-regras.md`
 - Registro de verificação: `docs/verificacao-av1.md`
 - Participação dos integrantes: `docs/participacao.md`
+
+### Documentação da AV2 (`docs/av2/`)
+
+- Índice dos critérios e evidências: `docs/av2/evidencias.json`
+- Especificações dos fluxos: `autenticacao-jwt/`, `diagnostico-orcamento/`, `execucao-avaliacao/` e `ciclo-solicitacao.md`
+- Análise do modelo e decisões de modelagem: `docs/av2/analise-modelo.md`
+- Tratamento de falhas e exceções: `docs/av2/tratamento-excecoes.md`
+- Revisão de código de uma alteração (com diff): `docs/av2/revisao-alteracao.md`
+- Registro de depuração de um defeito: `docs/av2/registro-depuracao.md`
+- Especificação para o agente de código (DsCode): `docs/av2/especificacao-dscode.md`
+- Matriz de rastreabilidade: `docs/av2/matriz-rastreabilidade.md`
+- Auditoria final, com pendências: `docs/av2/auditoria-final.md`
 
 ## Integrantes
 
@@ -226,6 +269,4 @@ docs/
 
 ## Commit candidato
 
-O commit candidato corresponde à versão mais recente da branch `main` no momento da entrega.
-
-O identificador exato será informado no e-mail de entrega após a integração da documentação.
+O commit candidato corresponde à versão mais recente da branch `main` no momento da entrega. O trabalho de aprimoramento da AV2 foi desenvolvido na branch `claude/laughing-hopper-850u2v` e precisa ser integrado à `main` para fazer parte da avaliação.

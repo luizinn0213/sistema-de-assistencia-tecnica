@@ -1,0 +1,75 @@
+{
+  "commit_verificado": "310333e",
+  "branch": "claude/laughing-hopper-850u2v",
+  "testes": {
+    "aprovados": 182,
+    "falhas": 0
+  },
+  "itens": {
+    "B06": [
+      "docs/modelo-classes.md"
+    ],
+    "B08": [
+      "docs/av2/analise-modelo.md"
+    ],
+    "C01": [
+      "docs/av2/revisao-alteracao.md"
+    ],
+    "C02": [
+      "docs/av2/revisao-alteracao.md",
+      "docs/av2/especificacao-dscode.md"
+    ],
+    "C03": [
+      "docs/av2/revisao-alteracao.md"
+    ],
+    "C04": [
+      "docs/av2/revisao-alteracao.md"
+    ],
+    "C05": [
+      "docs/av2/revisao-alteracao.md"
+    ],
+    "C06": [
+      "docs/av2/revisao-alteracao.md"
+    ],
+    "D01": [
+      "docs/av2/tratamento-excecoes.md"
+    ],
+    "D03": [
+      "docs/av2/tratamento-excecoes.md",
+      "backend/Assistencia.Api/Filters/TratadorGlobalDeExcecoes.cs"
+    ],
+    "D04": [
+      "backend/Assistencia.Api.Tests/TratamentoExcecoesTests.cs",
+      "backend/Assistencia.Api.Tests/RegrasDeNegocioHttpTests.cs"
+    ],
+    "E01": [
+      "docs/av2/registro-depuracao.md",
+      "backend/Assistencia.Api.Tests/MatchingLocalizacaoTests.cs"
+    ],
+    "E02": [
+      "docs/av2/registro-depuracao.md"
+    ],
+    "E03": [
+      "docs/av2/registro-depuracao.md"
+    ],
+    "E04": [
+      "docs/av2/registro-depuracao.md"
+    ],
+    "E05": [
+      "docs/av2/registro-depuracao.md"
+    ],
+    "E06": [
+      "docs/av2/registro-depuracao.md"
+    ],
+    "F05": [
+      "docs/av2/matriz-rastreabilidade.md"
+    ],
+    "F06": [
+      "docs/av2/auditoria-final.md",
+      "docs/av2/evidencias.json"
+    ],
+    "G02": [
+      "docs/av2/especificacao-dscode.md"
+    ]
+  }
+}
