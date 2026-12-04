@@ -117,4 +117,30 @@ public class TecnicoTests
         Assert.Empty(
             tecnico.TecnicoEspecialidades);
     }
+
+    [Theory]
+    [InlineData("Teresópolis", true)]
+    [InlineData("teresopolis", true)]
+    [InlineData("  TERESÓPOLIS ", true)]
+    [InlineData("Petrópolis", false)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void AtendeNaCidade_DeveIgnorarCaixaEspacosEAcentos(
+        string? cidade,
+        bool esperado)
+    {
+        var tecnico = CriarTecnico();
+
+        Assert.Equal(esperado, tecnico.AtendeNaCidade(cidade));
+    }
+
+    [Fact]
+    public void AtendeNaCidade_NaoDeveAlterarACidadeArmazenada()
+    {
+        var tecnico = CriarTecnico();
+
+        tecnico.AtendeNaCidade("teresopolis");
+
+        Assert.Equal("Teresópolis", tecnico.CidadeAtendimento);
+    }
 }

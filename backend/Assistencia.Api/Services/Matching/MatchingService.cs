@@ -40,11 +40,7 @@ public class MatchingService : IMatchingService
             var vinculo = tecnico.TecnicoEspecialidades
                 .First(te => te.EspecialidadeId == especialidadeId);
 
-            var mesmaCidade = !string.IsNullOrWhiteSpace(cidade) &&
-                              string.Equals(
-                                  tecnico.CidadeAtendimento.Trim(),
-                                  cidade.Trim(),
-                                  StringComparison.OrdinalIgnoreCase);
+            var mesmaCidade = tecnico.AtendeNaCidade(cidade);
 
             var contexto = new ContextoPontuacaoMatching
             {

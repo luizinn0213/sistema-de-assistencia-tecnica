@@ -75,6 +75,15 @@ public class Tecnico
             estadoAtendimento.Trim().ToUpperInvariant();
     }
 
+    // REQ-LOC-005: quem conhece a cidade de atendimento decide se atende
+    // na cidade informada. Ignora caixa, espaços e acentos.
+    public bool AtendeNaCidade(string? cidade)
+    {
+        return ComparacaoTextual.SaoEquivalentes(
+            CidadeAtendimento,
+            cidade);
+    }
+
     public void Ativar()
     {
         Ativo = true;
